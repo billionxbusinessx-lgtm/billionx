@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>BillionX — Build Your Empire</title>
+  <meta name="description"
+        content="BillionX is a modern business and AI hub for entrepreneurs, founders and ambitious creators.">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #070707;
+      color: #fff;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: auto;
+    }
+
+    /* NAVBAR */
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(7,7,7,.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .nav-inner {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: #d6a84f;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      color: #bbb;
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .nav-btn {
+      padding: 10px 18px;
+      border: 1px solid #d6a84f;
+      border-radius: 30px;
+      color: #d6a84f;
+      font-size: 14px;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+
+    .glow {
+      position: absolute;
+      width: 450px;
+      height: 450px;
+      background: #d6a84f;
+      filter: blur(180px);
+      opacity: .12;
+      border-radius: 50%;
+      right: -150px;
+      top: 150px;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 1px solid rgba(214,168,79,.35);
+      border-radius: 30px;
+      color: #d6a84f;
+      font-size: 13px;
+      margin-bottom: 25px;
+      background: rgba(214,168,79,.05);
+    }
+
+    h1 {
+      font-size: clamp(48px, 8vw, 92px);
+      line-height: .95;
+      letter-spacing: -5px;
+      margin-bottom: 28px;
+    }
+
+    h1 span {
+      color: #d6a84f;
+    }
+
+    .hero p {
+      color: #aaa;
+      font-size: 18px;
+      max-width: 650px;
+      margin-bottom: 35px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      transition: .25s;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: #d6a84f;
+      color: #080808;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(214,168,79,.2);
+    }
+
+    .btn-secondary {
+      border: 1px solid #333;
+      color: #fff;
+    }
+
+    .btn-secondary:hover {
+      border-color: #d6a84f;
+      color: #d6a84f;
+    }
+
+    /* STATS */
+
+    .stats {
+      padding: 55px 0;
+      border-top: 1px solid #1d1d1d;
+      border-bottom: 1px solid #1d1d1d;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 20px;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat h2 {
+      color: #d6a84f;
+      font-size: 34px;
+    }
+
+    .stat p {
+      color: #777;
+      font-size: 13px;
+    }
+
+    /* SECTIONS */
+
+    section {
+      padding: 100px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 55px;
+    }
+
+    .section-title small {
+      color: #d6a84f;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .section-title h2 {
+      font-size: 44px;
+      margin-top: 10px;
+    }
+
+    .section-title p {
+      color: #888;
+      max-width: 600px;
+      margin: 15px auto;
+    }
+
+    /* CARDS */
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: #101010;
+      border: 1px solid #222;
+      padding: 30px;
+      border-radius: 16px;
+      transition: .3s;
+    }
+
+    .card:hover {
+      transform: translateY(-7px);
+      border-color: #d6a84f;
+    }
+
+    .icon {
+      font-size: 35px;
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 21px;
+    }
+
+    .card p {
+      color: #888;
+      font-size: 14px;
+    }
+
+    /* BUSINESS IDEAS */
+
+    .ideas {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 20px;
+    }
+
+    .idea {
+      background: linear-gradient(145deg,#141414,#0b0b0b);
+      border: 1px solid #222;
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .idea-number {
+      color: #d6a84f;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .idea h3 {
+      margin: 12px 0;
+    }
+
+    .idea p {
+      color: #888;
+      font-size: 14px;
+    }
+
+    /* CTA */
+
+    .cta {
+      background: linear-gradient(135deg,#17130b,#0c0c0c);
+      border: 1px solid #3b2d17;
+      border-radius: 22px;
+      padding: 65px 35px;
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-size: clamp(34px,5vw,60px);
+      margin-bottom: 15px;
+    }
+
+    .cta p {
+      color: #999;
+      max-width: 600px;
+      margin: 0 auto 30px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 50px 0;
+      border-top: 1px solid #1d1d1d;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    footer p {
+      color: #666;
+      font-size: 13px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      color: #777;
+      font-size: 13px;
+    }
+
+    /* MOBILE */
+
+    @media(max-width: 800px) {
+
+      .nav-links {
+        display: none;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .cards,
+      .ideas {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        letter-spacing: -3px;
+      }
+
+      .section-title h2 {
+        font-size: 35px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+
+  <nav>
+    <div class="container nav-inner">
+
+      <a href="#" class="logo">
+        BILLION<span>X</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#ideas">Business Ideas</a></li>
+        <li><a href="#mindset">Mindset</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+
+      <a href="#start" class="nav-btn">Start Now</a>
+
+    </div>
+  </nav>
+
+
+  <!-- HERO -->
+
+  <header class="hero">
+
+    <div class="glow"></div>
+
+    <div class="container">
+
+      <div class="hero-content">
+
+        <div class="badge">
+          🚀 THE BUSINESS HUB OF THE FUTURE
+        </div>
+
+        <h1>
+          BUILD YOUR<br>
+          <span>EMPIRE.</span>
+        </h1>
+
+        <p>
+          Ideas, AI tools, business strategies and growth resources
+          designed for ambitious entrepreneurs who want to build something big.
+        </p>
+
+        <div class="buttons">
+
+          <a href="#ideas" class="btn btn-primary">
+            Explore Business Ideas →
+          </a>
+
+          <a href="#tools" class="btn btn-secondary">
+            Explore AI Tools
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </header>
+
+
+  <!-- STATS -->
+
+  <div class="stats">
+
+    <div class="container stats-grid">
+
+      <div class="stat">
+        <h2>50+</h2>
+        <p>Business Ideas</p>
+      </div>
+
+      <div class="stat">
+        <h2>25+</h2>
+        <p>AI Tools</p>
+      </div>
+
+      <div class="stat">
+        <h2>100+</h2>
+        <p>Growth Resources</p>
+      </div>
+
+      <div class="stat">
+        <h2>24/7</h2>
+        <p>Learn & Build</p>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- AI TOOLS -->
+
+  <section id="tools">
+
+    <div class="container">
+
+      <div class="section-title">
+        <small>Power Tools</small>
+        <h2>Work Smarter.</h2>
+        <p>
+          Useful digital tools to help entrepreneurs save time
+          and make better business decisions.
+        </p>
+      </div>
+
+
+      <div class="cards">
+
+        <div class="card">
+          <div class="icon">🤖</div>
+          <h3>AI Business Advisor</h3>
+          <p>
+            Get business ideas, strategies and growth suggestions
+            using AI.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="icon">📊</div>
+          <h3>Profit Calculator</h3>
+          <p>
+            Estimate revenue, expenses, margins and potential profit
+            for your business.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="icon">📄</div>
+          <h3>AI Resume Builder</h3>
+          <p>
+            Create professional resumes and improve your career profile
+            quickly.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="icon">💡</div>
+          <h3>Idea Generator</h3>
+          <p>
+            Generate business ideas based on budget, skills and market.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="icon">📈</div>
+          <h3>Growth Planner</h3>
+          <p>
+            Build a simple roadmap for taking your business from idea
+            to execution.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="icon">🎯</div>
+          <h3>Goal Tracker</h3>
+          <p>
+            Set measurable goals and stay focused on your business
+            journey.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- BUSINESS IDEAS -->
+
+  <section id="ideas">
+
+    <div class="container">
+
+      <div class="section-title">
+
+        <small>Opportunities</small>
+
+        <h2>Business Ideas</h2>
+
+        <p>
+          Discover practical business opportunities that can
+          be started and scaled.
+        </p>
+
+      </div>
+
+
+      <div class="ideas">
+
+        <div class="idea">
+
+          <div class="idea-number">01 / AI</div>
+
+          <h3>AI Automation Agency</h3>
+
+          <p>
+            Help small businesses automate repetitive tasks,
+            customer support and marketing workflows.
+          </p>
+
+        </div>
+
+
+        <div class="idea">
+
+          <div class="idea-number">02 / DIGITAL</div>
+
+          <h3>Digital Products</h3>
+
+          <p>
+            Create templates, guides, tools and educational products
+            that can be sold online.
+          </p>
+
+        </div>
+
+
+        <div class="idea">
+
+          <div class="idea-number">03 / LOCAL</div>
+
+          <h3>Local Business Platform</h3>
+
+          <p>
+            Build a platform connecting customers with trusted
+            local businesses and services.
+          </p>
+
+        </div>
+
+
+        <div class="idea">
+
+          <div class="idea-number">04 / CONTENT</div>
+
+          <h3>Creator Business</h3>
+
+          <p>
+            Build an audience around a niche and monetize through
+            products, services and partnerships.
+          </p>
+
+        </div>
+
+
+        <div class="idea">
+
+          <div class="idea-number">05 / SAAS</div>
+
+          <h3>Micro SaaS</h3>
+
+          <p>
+            Build one focused software product that solves
+            a specific business problem.
+          </p>
+
+        </div>
+
+
+        <div class="idea">
+
+          <div class="idea-number">06 / EDUCATION</div>
+
+          <h3>Skill Platform</h3>
+
+          <p>
+            Teach practical skills such as AI, marketing,
+            coding and entrepreneurship.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- MINDSET -->
+
+  <section id="mindset">
+
+    <div class="container">
+
+      <div class="section-title">
+
+        <small>Founder Mindset</small>
+
+        <h2>Think Bigger.</h2>
+
+        <p>
+          Building a big company starts with solving a real problem
+          better than anyone else.
+        </p>
+
+      </div>
+
+
+      <div class="cards">
+
+        <div class="card">
+          <div class="icon">🧠</div>
+          <h3>Think Long Term</h3>
+          <p>
+            Build systems and products that can grow for years,
+            not just quick wins.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="icon">⚡</div>
+          <h3>Move Fast</h3>
+          <p>
+            Test ideas quickly, learn from users and improve continuously.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="icon">🎯</div>
+          <h3>Solve Problems</h3>
+          <p>
+            The strongest businesses solve problems people are
+            genuinely willing to pay to solve.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CTA -->
+
+  <section id="start">
+
+    <div class="container">
+
+      <div class="cta">
+
+        <h2>Your Empire Starts Today.</h2>
+
+        <p>
+          Don't wait for the perfect idea.
+          Start with a problem, build a solution and keep improving.
+        </p>
+
+        <a href="#tools" class="btn btn-primary">
+          Start Building →
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- FOOTER -->
+
+  <footer id="about">
+
+    <div class="container footer-inner">
+
+      <div>
+
+        <a href="#" class="logo">
+          BILLION<span>X</span>
+        </a>
+
+        <p>
+          © 2026 BillionX. Build. Scale. Become.
+        </p>
+
+      </div>
+
+      <div class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Contact</a>
+      </div>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
