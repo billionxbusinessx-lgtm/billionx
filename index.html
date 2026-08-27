@@ -1,776 +1,2046 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>BillionX — Build Your Empire</title>
-  <meta name="description"
-        content="BillionX is a modern business and AI hub for entrepreneurs, founders and ambitious creators.">
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: #070707;
-      color: #fff;
-      line-height: 1.6;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .container {
-      width: min(1120px, 92%);
-      margin: auto;
-    }
-
-    /* NAVBAR */
-
-    nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      z-index: 1000;
-      background: rgba(7,7,7,.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255,255,255,.08);
-    }
-
-    .nav-inner {
-      height: 74px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .logo {
-      font-size: 24px;
-      font-weight: 900;
-      letter-spacing: -1px;
-    }
-
-    .logo span {
-      color: #d6a84f;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 28px;
-      list-style: none;
-      color: #bbb;
-      font-size: 14px;
-    }
-
-    .nav-links a:hover {
-      color: #fff;
-    }
-
-    .nav-btn {
-      padding: 10px 18px;
-      border: 1px solid #d6a84f;
-      border-radius: 30px;
-      color: #d6a84f;
-      font-size: 14px;
-    }
-
-    /* HERO */
-
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-      padding-top: 80px;
-    }
-
-    .glow {
-      position: absolute;
-      width: 450px;
-      height: 450px;
-      background: #d6a84f;
-      filter: blur(180px);
-      opacity: .12;
-      border-radius: 50%;
-      right: -150px;
-      top: 150px;
-    }
-
-    .hero-content {
-      max-width: 800px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 8px 14px;
-      border: 1px solid rgba(214,168,79,.35);
-      border-radius: 30px;
-      color: #d6a84f;
-      font-size: 13px;
-      margin-bottom: 25px;
-      background: rgba(214,168,79,.05);
-    }
-
-    h1 {
-      font-size: clamp(48px, 8vw, 92px);
-      line-height: .95;
-      letter-spacing: -5px;
-      margin-bottom: 28px;
-    }
-
-    h1 span {
-      color: #d6a84f;
-    }
-
-    .hero p {
-      color: #aaa;
-      font-size: 18px;
-      max-width: 650px;
-      margin-bottom: 35px;
-    }
-
-    .buttons {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      padding: 14px 24px;
-      border-radius: 8px;
-      font-weight: 700;
-      transition: .25s;
-      display: inline-block;
-    }
-
-    .btn-primary {
-      background: #d6a84f;
-      color: #080808;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 30px rgba(214,168,79,.2);
-    }
-
-    .btn-secondary {
-      border: 1px solid #333;
-      color: #fff;
-    }
-
-    .btn-secondary:hover {
-      border-color: #d6a84f;
-      color: #d6a84f;
-    }
-
-    /* STATS */
-
-    .stats {
-      padding: 55px 0;
-      border-top: 1px solid #1d1d1d;
-      border-bottom: 1px solid #1d1d1d;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4,1fr);
-      gap: 20px;
-    }
-
-    .stat {
-      text-align: center;
-    }
-
-    .stat h2 {
-      color: #d6a84f;
-      font-size: 34px;
-    }
-
-    .stat p {
-      color: #777;
-      font-size: 13px;
-    }
-
-    /* SECTIONS */
-
-    section {
-      padding: 100px 0;
-    }
-
-    .section-title {
-      text-align: center;
-      margin-bottom: 55px;
-    }
-
-    .section-title small {
-      color: #d6a84f;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-    }
-
-    .section-title h2 {
-      font-size: 44px;
-      margin-top: 10px;
-    }
-
-    .section-title p {
-      color: #888;
-      max-width: 600px;
-      margin: 15px auto;
-    }
-
-    /* CARDS */
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(3,1fr);
-      gap: 20px;
-    }
-
-    .card {
-      background: #101010;
-      border: 1px solid #222;
-      padding: 30px;
-      border-radius: 16px;
-      transition: .3s;
-    }
-
-    .card:hover {
-      transform: translateY(-7px);
-      border-color: #d6a84f;
-    }
-
-    .icon {
-      font-size: 35px;
-      margin-bottom: 18px;
-    }
-
-    .card h3 {
-      margin-bottom: 10px;
-      font-size: 21px;
-    }
-
-    .card p {
-      color: #888;
-      font-size: 14px;
-    }
-
-    /* BUSINESS IDEAS */
-
-    .ideas {
-      display: grid;
-      grid-template-columns: repeat(3,1fr);
-      gap: 20px;
-    }
-
-    .idea {
-      background: linear-gradient(145deg,#141414,#0b0b0b);
-      border: 1px solid #222;
-      border-radius: 16px;
-      padding: 28px;
-    }
-
-    .idea-number {
-      color: #d6a84f;
-      font-weight: 800;
-      font-size: 13px;
-    }
-
-    .idea h3 {
-      margin: 12px 0;
-    }
-
-    .idea p {
-      color: #888;
-      font-size: 14px;
-    }
-
-    /* CTA */
-
-    .cta {
-      background: linear-gradient(135deg,#17130b,#0c0c0c);
-      border: 1px solid #3b2d17;
-      border-radius: 22px;
-      padding: 65px 35px;
-      text-align: center;
-    }
-
-    .cta h2 {
-      font-size: clamp(34px,5vw,60px);
-      margin-bottom: 15px;
-    }
-
-    .cta p {
-      color: #999;
-      max-width: 600px;
-      margin: 0 auto 30px;
-    }
-
-    /* FOOTER */
-
-    footer {
-      padding: 50px 0;
-      border-top: 1px solid #1d1d1d;
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    footer p {
-      color: #666;
-      font-size: 13px;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 20px;
-      color: #777;
-      font-size: 13px;
-    }
-
-    /* MOBILE */
-
-    @media(max-width: 800px) {
-
-      .nav-links {
-        display: none;
-      }
-
-      .stats-grid {
-        grid-template-columns: repeat(2,1fr);
-      }
-
-      .cards,
-      .ideas {
-        grid-template-columns: 1fr;
-      }
-
-      h1 {
-        letter-spacing: -3px;
-      }
-
-      .section-title h2 {
-        font-size: 35px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BillionX — Build Your Business Empire</title>
+
+<meta name="description" content="BillionX is a premium business and AI platform for entrepreneurs, founders and ambitious creators.">
+<meta name="theme-color" content="#07070a">
+
+<style>
+:root{
+  --bg:#060608;
+  --bg2:#0b0b10;
+  --card:rgba(255,255,255,.055);
+  --card2:rgba(255,255,255,.08);
+  --line:rgba(255,255,255,.11);
+  --text:#f7f7f8;
+  --muted:#9b9ba5;
+  --gold:#d8b56a;
+  --gold2:#f3d895;
+  --purple:#8b5cf6;
+  --green:#32d583;
+  --danger:#ff6b6b;
+  --shadow:0 25px 80px rgba(0,0,0,.45);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  background:
+    radial-gradient(circle at 10% 5%,rgba(216,181,106,.10),transparent 28%),
+    radial-gradient(circle at 90% 15%,rgba(139,92,246,.12),transparent 30%),
+    var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
+  background-size:55px 55px;
+  mask-image:linear-gradient(to bottom,black,transparent 80%);
+  z-index:-1;
+}
+
+a{
+  color:inherit;
+  text-decoration:none;
+}
+
+button,
+input,
+textarea,
+select{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+.container{
+  width:min(1180px,92%);
+  margin:auto;
+}
+
+/* NAVBAR */
+
+nav{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:1000;
+  background:rgba(6,6,8,.72);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+
+.nav-inner{
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.logo{
+  font-size:24px;
+  font-weight:900;
+  letter-spacing:-1px;
+}
+
+.logo span{
+  color:var(--gold);
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:26px;
+  list-style:none;
+  color:#b9b9c2;
+  font-size:14px;
+}
+
+.nav-links a{
+  transition:.25s;
+}
+
+.nav-links a:hover{
+  color:white;
+}
+
+.nav-btn{
+  padding:11px 17px;
+  border:1px solid rgba(216,181,106,.4);
+  border-radius:12px;
+  background:linear-gradient(135deg,rgba(216,181,106,.18),rgba(216,181,106,.05));
+  color:white;
+  font-weight:700;
+}
+
+.menu-btn{
+  display:none;
+  border:1px solid var(--line);
+  background:var(--card);
+  color:white;
+  padding:9px 11px;
+  border-radius:10px;
+}
+
+/* HERO */
+
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  position:relative;
+  padding:140px 0 90px;
+}
+
+.hero-glow{
+  position:absolute;
+  width:500px;
+  height:500px;
+  border-radius:50%;
+  background:rgba(216,181,106,.10);
+  filter:blur(100px);
+  left:-220px;
+  top:100px;
+  pointer-events:none;
+}
+
+.hero-glow2{
+  position:absolute;
+  width:450px;
+  height:450px;
+  border-radius:50%;
+  background:rgba(139,92,246,.10);
+  filter:blur(100px);
+  right:-220px;
+  bottom:50px;
+  pointer-events:none;
+}
+
+.hero-content{
+  text-align:center;
+  max-width:900px;
+  margin:auto;
+}
+
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 14px;
+  border:1px solid rgba(216,181,106,.25);
+  border-radius:999px;
+  background:rgba(216,181,106,.07);
+  color:var(--gold2);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+  margin-bottom:25px;
+}
+
+.badge-dot{
+  width:7px;
+  height:7px;
+  background:var(--green);
+  border-radius:50%;
+  box-shadow:0 0 12px var(--green);
+}
+
+h1{
+  font-size:clamp(52px,9vw,100px);
+  line-height:.92;
+  letter-spacing:-6px;
+  margin-bottom:28px;
+}
+
+.gradient-text{
+  background:linear-gradient(120deg,#fff 20%,var(--gold2) 50%,#fff 80%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.hero p{
+  max-width:720px;
+  margin:auto;
+  color:var(--muted);
+  font-size:18px;
+}
+
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap:13px;
+  flex-wrap:wrap;
+  margin-top:35px;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:14px 22px;
+  border-radius:13px;
+  font-weight:800;
+  border:1px solid var(--line);
+  transition:.25s;
+}
+
+.btn:hover{
+  transform:translateY(-3px);
+}
+
+.btn-primary{
+  background:linear-gradient(135deg,var(--gold2),var(--gold));
+  color:#111;
+  border:none;
+  box-shadow:0 12px 35px rgba(216,181,106,.18);
+}
+
+.btn-secondary{
+  background:rgba(255,255,255,.045);
+  color:white;
+}
+
+.hero-note{
+  margin-top:25px;
+  color:#6f6f78;
+  font-size:12px;
+}
+
+/* TRUST */
+
+.trust{
+  padding:20px 0 70px;
+}
+
+.trust-box{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--line);
+  border-radius:20px;
+  overflow:hidden;
+  background:rgba(255,255,255,.025);
+}
+
+.trust-item{
+  text-align:center;
+  padding:28px 15px;
+  border-right:1px solid var(--line);
+}
+
+.trust-item:last-child{
+  border-right:0;
+}
+
+.trust-item strong{
+  display:block;
+  font-size:25px;
+}
+
+.trust-item span{
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* SECTIONS */
+
+section{
+  padding:105px 0;
+}
+
+.section-title{
+  text-align:center;
+  max-width:720px;
+  margin:0 auto 50px;
+}
+
+.section-title small{
+  color:var(--gold);
+  font-weight:900;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.section-title h2{
+  font-size:clamp(34px,5vw,54px);
+  line-height:1;
+  letter-spacing:-2px;
+  margin:12px 0 17px;
+}
+
+.section-title p{
+  color:var(--muted);
+}
+
+/* TOOL CARDS */
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.card{
+  position:relative;
+  background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:28px;
+  overflow:hidden;
+  transition:.3s;
+}
+
+.card:before{
+  content:"";
+  position:absolute;
+  width:160px;
+  height:160px;
+  right:-90px;
+  top:-90px;
+  background:rgba(216,181,106,.12);
+  border-radius:50%;
+  filter:blur(20px);
+}
+
+.card:hover{
+  transform:translateY(-7px);
+  border-color:rgba(216,181,106,.38);
+  box-shadow:var(--shadow);
+}
+
+.icon{
+  width:50px;
+  height:50px;
+  display:grid;
+  place-items:center;
+  border-radius:15px;
+  background:rgba(216,181,106,.1);
+  border:1px solid rgba(216,181,106,.16);
+  font-size:23px;
+  margin-bottom:20px;
+}
+
+.card h3{
+  font-size:20px;
+  margin-bottom:10px;
+}
+
+.card p{
+  color:var(--muted);
+  font-size:14px;
+}
+
+.card-link{
+  display:inline-block;
+  margin-top:20px;
+  color:var(--gold2);
+  font-size:13px;
+  font-weight:800;
+}
+
+/* CALCULATOR */
+
+.calculator-wrap{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:22px;
+}
+
+.calc-box,
+.result-box{
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:30px;
+  background:rgba(255,255,255,.045);
+}
+
+.calc-box h3,
+.result-box h3{
+  font-size:24px;
+  margin-bottom:8px;
+}
+
+.calc-box>p{
+  color:var(--muted);
+  margin-bottom:25px;
+  font-size:14px;
+}
+
+.field{
+  margin-bottom:18px;
+}
+
+.field label{
+  display:block;
+  color:#cfcfd5;
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:8px;
+}
+
+.field input,
+.field select,
+.field textarea{
+  width:100%;
+  border:1px solid var(--line);
+  background:#0c0c11;
+  color:white;
+  padding:13px 14px;
+  border-radius:12px;
+  outline:none;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus{
+  border-color:var(--gold);
+}
+
+.result-main{
+  padding:25px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.result-main span{
+  color:var(--muted);
+  font-size:13px;
+}
+
+.result-main strong{
+  display:block;
+  font-size:46px;
+  color:var(--gold2);
+  line-height:1.1;
+  margin-top:5px;
+}
+
+.result-row{
+  display:flex;
+  justify-content:space-between;
+  padding:14px 0;
+  color:#b9b9c2;
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+.result-row strong{
+  color:white;
+}
+
+/* IDEAS */
+
+.ideas{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.idea{
+  padding:26px;
+  min-height:210px;
+  border-radius:20px;
+  border:1px solid var(--line);
+  background:
+    linear-gradient(145deg,rgba(139,92,246,.10),rgba(255,255,255,.025));
+  transition:.3s;
+}
+
+.idea:hover{
+  transform:translateY(-5px);
+  border-color:rgba(139,92,246,.4);
+}
+
+.idea-number{
+  color:var(--gold);
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:1px;
+  margin-bottom:30px;
+}
+
+.idea h3{
+  margin-bottom:10px;
+}
+
+.idea p{
+  color:var(--muted);
+  font-size:14px;
+}
+
+/* ROADMAP */
+
+.roadmap{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:0;
+  position:relative;
+}
+
+.step{
+  padding:25px;
+  border-top:1px solid var(--line);
+  position:relative;
+}
+
+.step-number{
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:var(--gold);
+  color:#111;
+  font-weight:900;
+  margin-bottom:20px;
+}
+
+.step h3{
+  margin-bottom:8px;
+}
+
+.step p{
+  color:var(--muted);
+  font-size:14px;
+}
+
+/* FEATURES */
+
+.feature-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+
+.feature{
+  display:flex;
+  gap:18px;
+  padding:23px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.035);
+  border-radius:18px;
+}
+
+.feature-icon{
+  flex:0 0 42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  background:rgba(216,181,106,.1);
+}
+
+.feature h3{
+  font-size:17px;
+  margin-bottom:5px;
+}
+
+.feature p{
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* PRICING */
+
+.pricing{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.price-card{
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.035);
+  border-radius:23px;
+  padding:30px;
+  position:relative;
+}
+
+.price-card.featured{
+  border-color:rgba(216,181,106,.55);
+  box-shadow:0 20px 70px rgba(216,181,106,.08);
+  transform:translateY(-7px);
+}
+
+.popular{
+  position:absolute;
+  right:20px;
+  top:20px;
+  padding:5px 10px;
+  background:var(--gold);
+  color:#111;
+  border-radius:999px;
+  font-size:10px;
+  font-weight:900;
+}
+
+.price-card h3{
+  font-size:20px;
+}
+
+.price{
+  font-size:45px;
+  font-weight:900;
+  margin:15px 0 20px;
+}
+
+.price small{
+  color:var(--muted);
+  font-size:12px;
+  font-weight:500;
+}
+
+.price-list{
+  list-style:none;
+  color:#bdbdc5;
+  font-size:14px;
+  margin-bottom:25px;
+}
+
+.price-list li{
+  margin:11px 0;
+}
+
+.price-list li:before{
+  content:"✓";
+  color:var(--green);
+  margin-right:9px;
+}
+
+/* TESTIMONIALS */
+
+.testimonials{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.quote{
+  padding:27px;
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:rgba(255,255,255,.035);
+}
+
+.stars{
+  color:var(--gold);
+  letter-spacing:3px;
+  margin-bottom:17px;
+}
+
+.quote p{
+  color:#c4c4cc;
+  font-size:14px;
+  margin-bottom:20px;
+}
+
+.person{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.avatar{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,var(--gold),var(--purple));
+  color:white;
+  font-weight:900;
+}
+
+.person small{
+  display:block;
+  color:var(--muted);
+}
+
+/* FAQ */
+
+.faq{
+  max-width:800px;
+  margin:auto;
+}
+
+.faq-item{
+  border-bottom:1px solid var(--line);
+}
+
+.faq-question{
+  width:100%;
+  border:0;
+  background:none;
+  color:white;
+  padding:21px 0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  text-align:left;
+  font-weight:800;
+}
+
+.faq-answer{
+  display:none;
+  color:var(--muted);
+  font-size:14px;
+  padding:0 0 20px;
+}
+
+.faq-item.active .faq-answer{
+  display:block;
+}
+
+.faq-item.active .plus{
+  transform:rotate(45deg);
+}
+
+.plus{
+  font-size:24px;
+  transition:.25s;
+  color:var(--gold);
+}
+
+/* CONTACT */
+
+.contact-box{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+  padding:40px;
+  border-radius:28px;
+  border:1px solid rgba(216,181,106,.22);
+  background:
+    radial-gradient(circle at 90% 20%,rgba(139,92,246,.15),transparent 30%),
+    linear-gradient(145deg,rgba(216,181,106,.09),rgba(255,255,255,.025));
+}
+
+.contact-box h2{
+  font-size:42px;
+  line-height:1;
+  margin-bottom:15px;
+}
+
+.contact-box p{
+  color:var(--muted);
+}
+
+.contact-form{
+  display:grid;
+  gap:12px;
+}
+
+.contact-form input,
+.contact-form textarea{
+  width:100%;
+  background:#08080c;
+  color:white;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:13px;
+  outline:none;
+}
+
+.contact-form textarea{
+  min-height:120px;
+  resize:vertical;
+}
+
+/* FOOTER */
+
+footer{
+  padding:55px 0 25px;
+  border-top:1px solid var(--line);
+}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:35px;
+  padding-bottom:40px;
+}
+
+.footer-brand p{
+  color:var(--muted);
+  max-width:330px;
+  margin-top:13px;
+  font-size:13px;
+}
+
+.footer-col h4{
+  margin-bottom:15px;
+}
+
+.footer-col a{
+  display:block;
+  color:#898992;
+  font-size:13px;
+  margin:9px 0;
+}
+
+.footer-col a:hover{
+  color:white;
+}
+
+.footer-bottom{
+  padding-top:22px;
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  color:#666670;
+  font-size:12px;
+}
+
+/* TOAST */
+
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:25px;
+  transform:translate(-50%,120px);
+  padding:14px 20px;
+  border:1px solid rgba(50,213,131,.3);
+  background:rgba(10,18,14,.95);
+  color:#bff4d7;
+  border-radius:13px;
+  z-index:3000;
+  transition:.3s;
+  opacity:0;
+}
+
+.toast.show{
+  transform:translate(-50%,0);
+  opacity:1;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+  .nav-links{
+    position:absolute;
+    top:76px;
+    left:4%;
+    width:92%;
+    padding:18px;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    background:rgba(10,10,14,.97);
+    border:1px solid var(--line);
+    border-radius:16px;
+    display:none;
+  }
+
+  .nav-links.show{
+    display:flex;
+  }
+
+  .nav-links li a{
+    display:block;
+    padding:13px;
+  }
+
+  .nav-btn{
+    text-align:center;
+  }
+
+  .menu-btn{
+    display:block;
+  }
+
+  .trust-box{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .trust-item:nth-child(2){
+    border-right:0;
+  }
+
+  .trust-item:nth-child(-n+2){
+    border-bottom:1px solid var(--line);
+  }
+
+  .cards,
+  .ideas,
+  .pricing,
+  .testimonials{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .roadmap{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .calculator-wrap,
+  .contact-box{
+    grid-template-columns:1fr;
+  }
+
+  .footer-grid{
+    grid-template-columns:1fr 1fr;
+  }
+}
+
+@media(max-width:600px){
+  .container{
+    width:90%;
+  }
+
+  section{
+    padding:75px 0;
+  }
+
+  .hero{
+    padding-top:125px;
+  }
+
+  h1{
+    font-size:55px;
+    letter-spacing:-4px;
+  }
+
+  .hero p{
+    font-size:15px;
+  }
+
+  .buttons .btn{
+    width:100%;
+  }
+
+  .cards,
+  .ideas,
+  .pricing,
+  .testimonials,
+  .feature-grid,
+  .roadmap{
+    grid-template-columns:1fr;
+  }
+
+  .price-card.featured{
+    transform:none;
+  }
+
+  .trust-box{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .trust-item{
+    padding:20px 8px;
+  }
+
+  .contact-box{
+    padding:25px;
+  }
+
+  .contact-box h2{
+    font-size:34px;
+  }
+
+  .footer-grid{
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+  }
+
+  .footer-brand{
+    grid-column:1/-1;
+  }
+
+  .footer-bottom{
+    flex-direction:column;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <!-- NAVIGATION -->
+<!-- NAVIGATION -->
 
-  <nav>
-    <div class="container nav-inner">
+<nav>
+  <div class="container nav-inner">
 
-      <a href="#" class="logo">
-        BILLION<span>X</span>
-      </a>
+    <a href="#home" class="logo">
+      BILLION<span>X</span>
+    </a>
 
-      <ul class="nav-links">
-        <li><a href="#tools">Tools</a></li>
-        <li><a href="#ideas">Business Ideas</a></li>
-        <li><a href="#mindset">Mindset</a></li>
-        <li><a href="#about">About</a></li>
-      </ul>
+    <button class="menu-btn" id="menuBtn">☰</button>
 
-      <a href="#start" class="nav-btn">Start Now</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#ideas">Business Ideas</a></li>
+      <li><a href="#roadmap">Roadmap</a></li>
+      <li><a href="#pricing">Plans</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact" class="nav-btn">Get Started →</a></li>
+    </ul>
 
-    </div>
-  </nav>
+  </div>
+</nav>
 
 
-  <!-- HERO -->
+<!-- HERO -->
 
-  <header class="hero">
+<header class="hero" id="home">
 
-    <div class="glow"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
 
-    <div class="container">
+  <div class="container">
 
-      <div class="hero-content">
+    <div class="hero-content">
 
-        <div class="badge">
-          🚀 THE BUSINESS HUB OF THE FUTURE
-        </div>
-
-        <h1>
-          BUILD YOUR<br>
-          <span>EMPIRE.</span>
-        </h1>
-
-        <p>
-          Ideas, AI tools, business strategies and growth resources
-          designed for ambitious entrepreneurs who want to build something big.
-        </p>
-
-        <div class="buttons">
-
-          <a href="#ideas" class="btn btn-primary">
-            Explore Business Ideas →
-          </a>
-
-          <a href="#tools" class="btn btn-secondary">
-            Explore AI Tools
-          </a>
-
-        </div>
-
+      <div class="badge">
+        <span class="badge-dot"></span>
+        The Business Hub of the Future
       </div>
 
-    </div>
+      <h1>
+        Build Your
+        <span class="gradient-text">Empire.</span>
+      </h1>
 
-  </header>
+      <p>
+        Ideas, AI tools, business strategies and growth resources
+        designed for ambitious entrepreneurs who want to build
+        something big.
+      </p>
 
+      <div class="buttons">
+        <a href="#tools" class="btn btn-primary">
+          Explore Business Tools →
+        </a>
 
-  <!-- STATS -->
-
-  <div class="stats">
-
-    <div class="container stats-grid">
-
-      <div class="stat">
-        <h2>50+</h2>
-        <p>Business Ideas</p>
+        <a href="#ideas" class="btn btn-secondary">
+          Discover Ideas
+        </a>
       </div>
 
-      <div class="stat">
-        <h2>25+</h2>
-        <p>AI Tools</p>
-      </div>
-
-      <div class="stat">
-        <h2>100+</h2>
-        <p>Growth Resources</p>
-      </div>
-
-      <div class="stat">
-        <h2>24/7</h2>
-        <p>Learn & Build</p>
+      <div class="hero-note">
+        No complicated setup • Mobile friendly • Built for growth
       </div>
 
     </div>
 
   </div>
 
+</header>
 
-  <!-- AI TOOLS -->
 
-  <section id="tools">
+<!-- TRUST / STATS -->
 
-    <div class="container">
+<div class="trust">
+  <div class="container">
 
-      <div class="section-title">
-        <small>Power Tools</small>
-        <h2>Work Smarter.</h2>
+    <div class="trust-box">
+
+      <div class="trust-item">
+        <strong>50+</strong>
+        <span>Business Ideas</span>
+      </div>
+
+      <div class="trust-item">
+        <strong>25+</strong>
+        <span>AI Tools</span>
+      </div>
+
+      <div class="trust-item">
+        <strong>100+</strong>
+        <span>Growth Resources</span>
+      </div>
+
+      <div class="trust-item">
+        <strong>24/7</strong>
+        <span>Learn & Build</span>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+
+<!-- TOOLS -->
+
+<section id="tools">
+
+  <div class="container">
+
+    <div class="section-title">
+      <small>Power Tools</small>
+      <h2>Work Smarter.<br>Grow Faster.</h2>
+      <p>
+        Practical tools for planning, launching, marketing and
+        growing your business.
+      </p>
+    </div>
+
+
+    <div class="cards">
+
+      <div class="card">
+        <div class="icon">🤖</div>
+        <h3>AI Business Advisor</h3>
         <p>
-          Useful digital tools to help entrepreneurs save time
-          and make better business decisions.
+          Get business ideas, strategy suggestions and growth
+          directions using AI-powered thinking.
         </p>
+        <a href="#contact" class="card-link">Build Strategy →</a>
+      </div>
+
+      <div class="card">
+        <div class="icon">💰</div>
+        <h3>Profit Calculator</h3>
+        <p>
+          Estimate revenue, expenses, profit and margins before
+          investing your money.
+        </p>
+        <a href="#calculator" class="card-link">Calculate Profit →</a>
+      </div>
+
+      <div class="card">
+        <div class="icon">📄</div>
+        <h3>Career Builder</h3>
+        <p>
+          Create a stronger professional profile and plan your
+          next career move.
+        </p>
+        <a href="#contact" class="card-link">Start Building →</a>
+      </div>
+
+      <div class="card">
+        <div class="icon">💡</div>
+        <h3>Idea Generator</h3>
+        <p>
+          Discover business concepts based on skills, budget,
+          market demand and opportunity.
+        </p>
+        <a href="#ideas" class="card-link">Find Ideas →</a>
+      </div>
+
+      <div class="card">
+        <div class="icon">📈</div>
+        <h3>Growth Planner</h3>
+        <p>
+          Turn your business vision into measurable steps,
+          milestones and execution targets.
+        </p>
+        <a href="#roadmap" class="card-link">View Roadmap →</a>
+      </div>
+
+      <div class="card">
+        <div class="icon">🎯</div>
+        <h3>Goal Tracker</h3>
+        <p>
+          Stay focused on revenue, customers, marketing and
+          personal business goals.
+        </p>
+        <a href="#roadmap" class="card-link">Set Goals →</a>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- CALCULATOR -->
+
+<section id="calculator">
+
+  <div class="container">
+
+    <div class="section-title">
+      <small>Business Calculator</small>
+      <h2>Know Your Numbers.</h2>
+      <p>
+        Quickly estimate your monthly revenue, expenses and profit.
+      </p>
+    </div>
+
+
+    <div class="calculator-wrap">
+
+      <div class="calc-box">
+
+        <h3>Profit Calculator</h3>
+        <p>Enter your estimated monthly business numbers.</p>
+
+        <div class="field">
+          <label>Monthly Customers</label>
+          <input type="number" id="customers" value="100" min="0">
+        </div>
+
+        <div class="field">
+          <label>Average Sale Per Customer (₹)</label>
+          <input type="number" id="sale" value="1500" min="0">
+        </div>
+
+        <div class="field">
+          <label>Monthly Expenses (₹)</label>
+          <input type="number" id="expenses" value="50000" min="0">
+        </div>
+
+        <button class="btn btn-primary" onclick="calculateProfit()">
+          Calculate Now →
+        </button>
+
       </div>
 
 
-      <div class="cards">
+      <div class="result-box">
 
-        <div class="card">
-          <div class="icon">🤖</div>
-          <h3>AI Business Advisor</h3>
-          <p>
-            Get business ideas, strategies and growth suggestions
-            using AI.
-          </p>
+        <h3>Your Estimate</h3>
+
+        <div class="result-main">
+          <span>Estimated Monthly Profit</span>
+          <strong id="profit">₹1,00,000</strong>
         </div>
 
-        <div class="card">
-          <div class="icon">📊</div>
-          <h3>Profit Calculator</h3>
-          <p>
-            Estimate revenue, expenses, margins and potential profit
-            for your business.
-          </p>
+        <div class="result-row">
+          <span>Monthly Revenue</span>
+          <strong id="revenue">₹1,50,000</strong>
         </div>
 
-        <div class="card">
-          <div class="icon">📄</div>
-          <h3>AI Resume Builder</h3>
-          <p>
-            Create professional resumes and improve your career profile
-            quickly.
-          </p>
+        <div class="result-row">
+          <span>Monthly Expenses</span>
+          <strong id="expenseResult">₹50,000</strong>
         </div>
 
-        <div class="card">
-          <div class="icon">💡</div>
-          <h3>Idea Generator</h3>
-          <p>
-            Generate business ideas based on budget, skills and market.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="icon">📈</div>
-          <h3>Growth Planner</h3>
-          <p>
-            Build a simple roadmap for taking your business from idea
-            to execution.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="icon">🎯</div>
-          <h3>Goal Tracker</h3>
-          <p>
-            Set measurable goals and stay focused on your business
-            journey.
-          </p>
+        <div class="result-row">
+          <span>Profit Margin</span>
+          <strong id="margin">66.67%</strong>
         </div>
 
       </div>
 
     </div>
 
-  </section>
+  </div>
+
+</section>
 
 
-  <!-- BUSINESS IDEAS -->
+<!-- BUSINESS IDEAS -->
 
-  <section id="ideas">
+<section id="ideas">
 
-    <div class="container">
+  <div class="container">
 
-      <div class="section-title">
+    <div class="section-title">
+      <small>Opportunities</small>
+      <h2>Business Ideas Worth Exploring.</h2>
+      <p>
+        Start small, solve real problems and build something
+        customers are willing to pay for.
+      </p>
+    </div>
 
-        <small>Opportunities</small>
 
-        <h2>Business Ideas</h2>
+    <div class="ideas">
 
+      <div class="idea">
+        <div class="idea-number">01 / AI</div>
+        <h3>AI Automation Agency</h3>
         <p>
-          Discover practical business opportunities that can
-          be started and scaled.
+          Help small businesses automate repetitive tasks,
+          customer support and marketing workflows.
         </p>
-
       </div>
 
+      <div class="idea">
+        <div class="idea-number">02 / DIGITAL</div>
+        <h3>Digital Products</h3>
+        <p>
+          Create templates, guides, tools and educational
+          products that can be sold online.
+        </p>
+      </div>
 
-      <div class="ideas">
+      <div class="idea">
+        <div class="idea-number">03 / LOCAL</div>
+        <h3>Local Business Platform</h3>
+        <p>
+          Build a platform connecting customers with trusted
+          local businesses and services.
+        </p>
+      </div>
 
-        <div class="idea">
+      <div class="idea">
+        <div class="idea-number">04 / CONTENT</div>
+        <h3>Creator Business</h3>
+        <p>
+          Build an audience around a niche and monetize through
+          products, services and partnerships.
+        </p>
+      </div>
 
-          <div class="idea-number">01 / AI</div>
+      <div class="idea">
+        <div class="idea-number">05 / SAAS</div>
+        <h3>Micro SaaS</h3>
+        <p>
+          Build one focused software product that solves
+          a specific business problem.
+        </p>
+      </div>
 
-          <h3>AI Automation Agency</h3>
-
-          <p>
-            Help small businesses automate repetitive tasks,
-            customer support and marketing workflows.
-          </p>
-
-        </div>
-
-
-        <div class="idea">
-
-          <div class="idea-number">02 / DIGITAL</div>
-
-          <h3>Digital Products</h3>
-
-          <p>
-            Create templates, guides, tools and educational products
-            that can be sold online.
-          </p>
-
-        </div>
-
-
-        <div class="idea">
-
-          <div class="idea-number">03 / LOCAL</div>
-
-          <h3>Local Business Platform</h3>
-
-          <p>
-            Build a platform connecting customers with trusted
-            local businesses and services.
-          </p>
-
-        </div>
-
-
-        <div class="idea">
-
-          <div class="idea-number">04 / CONTENT</div>
-
-          <h3>Creator Business</h3>
-
-          <p>
-            Build an audience around a niche and monetize through
-            products, services and partnerships.
-          </p>
-
-        </div>
-
-
-        <div class="idea">
-
-          <div class="idea-number">05 / SAAS</div>
-
-          <h3>Micro SaaS</h3>
-
-          <p>
-            Build one focused software product that solves
-            a specific business problem.
-          </p>
-
-        </div>
-
-
-        <div class="idea">
-
-          <div class="idea-number">06 / EDUCATION</div>
-
-          <h3>Skill Platform</h3>
-
-          <p>
-            Teach practical skills such as AI, marketing,
-            coding and entrepreneurship.
-          </p>
-
-        </div>
-
+      <div class="idea">
+        <div class="idea-number">06 / EDUCATION</div>
+        <h3>Skill Platform</h3>
+        <p>
+          Teach practical skills such as AI, marketing,
+          coding and entrepreneurship.
+        </p>
       </div>
 
     </div>
 
-  </section>
+  </div>
+
+</section>
 
 
-  <!-- MINDSET -->
+<!-- ROADMAP -->
 
-  <section id="mindset">
+<section id="roadmap">
 
-    <div class="container">
+  <div class="container">
 
-      <div class="section-title">
+    <div class="section-title">
+      <small>Execution System</small>
+      <h2>From Idea To Business.</h2>
+      <p>
+        A simple four-stage framework to turn an idea into
+        something real.
+      </p>
+    </div>
 
-        <small>Founder Mindset</small>
 
-        <h2>Think Bigger.</h2>
+    <div class="roadmap">
 
+      <div class="step">
+        <div class="step-number">01</div>
+        <h3>Find</h3>
         <p>
-          Building a big company starts with solving a real problem
-          better than anyone else.
+          Identify a real problem, target customer and
+          profitable opportunity.
         </p>
-
       </div>
 
+      <div class="step">
+        <div class="step-number">02</div>
+        <h3>Validate</h3>
+        <p>
+          Talk to customers, test demand and create a
+          simple offer before spending heavily.
+        </p>
+      </div>
 
-      <div class="cards">
+      <div class="step">
+        <div class="step-number">03</div>
+        <h3>Launch</h3>
+        <p>
+          Build your minimum viable product and get your
+          first paying customers.
+        </p>
+      </div>
 
-        <div class="card">
-          <div class="icon">🧠</div>
-          <h3>Think Long Term</h3>
-          <p>
-            Build systems and products that can grow for years,
-            not just quick wins.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="icon">⚡</div>
-          <h3>Move Fast</h3>
-          <p>
-            Test ideas quickly, learn from users and improve continuously.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="icon">🎯</div>
-          <h3>Solve Problems</h3>
-          <p>
-            The strongest businesses solve problems people are
-            genuinely willing to pay to solve.
-          </p>
-        </div>
-
+      <div class="step">
+        <div class="step-number">04</div>
+        <h3>Scale</h3>
+        <p>
+          Improve systems, marketing, sales and operations
+          to grow consistently.
+        </p>
       </div>
 
     </div>
 
-  </section>
+  </div>
+
+</section>
 
 
-  <!-- CTA -->
+<!-- FEATURES -->
 
-  <section id="start">
+<section>
 
-    <div class="container">
+  <div class="container">
 
-      <div class="cta">
+    <div class="section-title">
+      <small>Why BillionX</small>
+      <h2>Everything In One Place.</h2>
+      <p>
+        Built to make business planning simpler and execution
+        more focused.
+      </p>
+    </div>
 
-        <h2>Your Empire Starts Today.</h2>
 
-        <p>
-          Don't wait for the perfect idea.
-          Start with a problem, build a solution and keep improving.
-        </p>
+    <div class="feature-grid">
 
-        <a href="#tools" class="btn btn-primary">
-          Start Building →
+      <div class="feature">
+        <div class="feature-icon">⚡</div>
+        <div>
+          <h3>Fast Decision Making</h3>
+          <p>
+            Get practical frameworks instead of wasting hours
+            searching through random information.
+          </p>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">🧠</div>
+        <div>
+          <h3>Smart Business Thinking</h3>
+          <p>
+            Focus on customers, value, revenue, margins and
+            sustainable growth.
+          </p>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">📊</div>
+        <div>
+          <h3>Numbers First</h3>
+          <p>
+            Understand revenue, costs and profitability before
+            making important decisions.
+          </p>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">🚀</div>
+        <div>
+          <h3>Built For Growth</h3>
+          <p>
+            Start with a simple idea and create systems that
+            can grow with your business.
+          </p>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">📱</div>
+        <div>
+          <h3>Mobile Friendly</h3>
+          <p>
+            Access the platform comfortably from phone,
+            tablet or desktop.
+          </p>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">🔐</div>
+        <div>
+          <h3>Simple Experience</h3>
+          <p>
+            Clean navigation and focused information without
+            unnecessary complexity.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- PRICING -->
+
+<section id="pricing">
+
+  <div class="container">
+
+    <div class="section-title">
+      <small>Plans</small>
+      <h2>Choose Your Growth Level.</h2>
+      <p>
+        Simple plans you can customize when your platform
+        becomes a real product.
+      </p>
+    </div>
+
+
+    <div class="pricing">
+
+      <div class="price-card">
+
+        <h3>Starter</h3>
+
+        <div class="price">
+          Free <small>/ forever</small>
+        </div>
+
+        <ul class="price-list">
+          <li>Business ideas</li>
+          <li>Basic tools</li>
+          <li>Growth roadmap</li>
+          <li>Business resources</li>
+        </ul>
+
+        <a href="#tools" class="btn btn-secondary">
+          Start Free
+        </a>
+
+      </div>
+
+
+      <div class="price-card featured">
+
+        <div class="popular">POPULAR</div>
+
+        <h3>Builder</h3>
+
+        <div class="price">
+          ₹499 <small>/ month</small>
+        </div>
+
+        <ul class="price-list">
+          <li>Advanced AI tools</li>
+          <li>Business planning</li>
+          <li>Profit analysis</li>
+          <li>Growth systems</li>
+          <li>Premium resources</li>
+        </ul>
+
+        <a href="#contact" class="btn btn-primary">
+          Become a Builder
+        </a>
+
+      </div>
+
+
+      <div class="price-card">
+
+        <h3>Scale</h3>
+
+        <div class="price">
+          ₹1,499 <small>/ month</small>
+        </div>
+
+        <ul class="price-list">
+          <li>Everything in Builder</li>
+          <li>Advanced analytics</li>
+          <li>Strategy resources</li>
+          <li>Scaling frameworks</li>
+          <li>Priority support</li>
+        </ul>
+
+        <a href="#contact" class="btn btn-secondary">
+          Scale Up
         </a>
 
       </div>
 
     </div>
 
-  </section>
+  </div>
+
+</section>
 
 
-  <!-- FOOTER -->
+<!-- TESTIMONIALS -->
 
-  <footer id="about">
+<section>
 
-    <div class="container footer-inner">
+  <div class="container">
+
+    <div class="section-title">
+      <small>Community</small>
+      <h2>Built For Ambitious People.</h2>
+      <p>
+        A premium experience should feel simple, useful and
+        focused on results.
+      </p>
+    </div>
+
+
+    <div class="testimonials">
+
+      <div class="quote">
+        <div class="stars">★★★★★</div>
+        <p>
+          “The structure makes it much easier to think about
+          an idea as an actual business instead of just a dream.”
+        </p>
+
+        <div class="person">
+          <div class="avatar">A</div>
+          <div>
+            <strong>Arjun</strong>
+            <small>Founder</small>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="quote">
+        <div class="stars">★★★★★</div>
+        <p>
+          “I like that everything is organized around action:
+          idea, validation, launch and growth.”
+        </p>
+
+        <div class="person">
+          <div class="avatar">R</div>
+          <div>
+            <strong>Riya</strong>
+            <small>Creator</small>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="quote">
+        <div class="stars">★★★★★</div>
+        <p>
+          “The calculator and roadmap make the website feel
+          like an actual business toolkit.”
+        </p>
+
+        <div class="person">
+          <div class="avatar">K</div>
+          <div>
+            <strong>Karan</strong>
+            <small>Entrepreneur</small>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- FAQ -->
+
+<section id="faq">
+
+  <div class="container">
+
+    <div class="section-title">
+      <small>Questions</small>
+      <h2>Frequently Asked Questions.</h2>
+      <p>
+        Everything you need to know before getting started.
+      </p>
+    </div>
+
+
+    <div class="faq">
+
+      <div class="faq-item">
+        <button class="faq-question">
+          What is BillionX?
+          <span class="plus">+</span>
+        </button>
+        <div class="faq-answer">
+          BillionX is designed as a business hub where
+          entrepreneurs can discover ideas, use tools,
+          learn strategies and plan growth.
+        </div>
+      </div>
+
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Can beginners use it?
+          <span class="plus">+</span>
+        </button>
+        <div class="faq-answer">
+          Yes. The platform is structured from idea discovery
+          through validation, launch and scaling, so beginners
+          can start with the fundamentals.
+        </div>
+      </div>
+
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Does the profit calculator guarantee profit?
+          <span class="plus">+</span>
+        </button>
+        <div class="faq-answer">
+          No. It is only an estimate based on the numbers you
+          enter. Real business results depend on demand,
+          pricing, costs, competition and execution.
+        </div>
+      </div>
+
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Can more AI tools be added later?
+          <span class="plus">+</span>
+        </button>
+        <div class="faq-answer">
+          Yes. This one-page foundation can later be connected
+          to real AI APIs, accounts, databases, payments and
+          other backend services.
+        </div>
+      </div>
+
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Is the website mobile friendly?
+          <span class="plus">+</span>
+        </button>
+        <div class="faq-answer">
+          Yes. The design automatically adapts to mobile,
+          tablet and desktop screen sizes.
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- CONTACT / CTA -->
+
+<section id="contact">
+
+  <div class="container">
+
+    <div class="contact-box">
 
       <div>
 
-        <a href="#" class="logo">
-          BILLION<span>X</span>
-        </a>
+        <div class="badge">
+          <span class="badge-dot"></span>
+          Start Building
+        </div>
+
+        <h2>Your Next Big Business Starts Here.</h2>
 
         <p>
-          © 2026 BillionX. Build. Scale. Become.
+          Have an idea? Turn it into a plan, validate it,
+          launch it and build systems for growth.
+        </p>
+
+        <div class="buttons" style="justify-content:flex-start;">
+          <a href="#tools" class="btn btn-primary">
+            Explore Tools →
+          </a>
+        </div>
+
+      </div>
+
+
+      <form class="contact-form" onsubmit="submitForm(event)">
+
+        <input
+          type="text"
+          id="name"
+          placeholder="Your name"
+          required
+        >
+
+        <input
+          type="email"
+          id="email"
+          placeholder="Your email"
+          required
+        >
+
+        <textarea
+          id="message"
+          placeholder="Tell us about your business idea..."
+          required
+        ></textarea>
+
+        <button class="btn btn-primary" type="submit">
+          Send Message →
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+
+        <div class="logo">
+          BILLION<span>X</span>
+        </div>
+
+        <p>
+          A modern business and AI hub for entrepreneurs,
+          founders and ambitious creators.
         </p>
 
       </div>
 
-      <div class="footer-links">
-        <a href="#">Privacy</a>
-        <a href="#">Terms</a>
-        <a href="#">Contact</a>
+
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <a href="#tools">Tools</a>
+        <a href="#ideas">Business Ideas</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#pricing">Plans</a>
+      </div>
+
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="#calculator">Calculator</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+        <a href="#home">Home</a>
+      </div>
+
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#home">About</a>
+        <a href="#contact">Support</a>
+        <a href="#contact">Partnerships</a>
+        <a href="#contact">Join Us</a>
       </div>
 
     </div>
 
-  </footer>
+
+    <div class="footer-bottom">
+      <span>© 2026 BillionX. All rights reserved.</span>
+      <span>Build • Learn • Grow • Scale</span>
+    </div>
+
+  </div>
+
+</footer>
+
+
+<!-- TOAST -->
+
+<div class="toast" id="toast">
+  Message submitted successfully.
+</div>
+
+
+<script>
+
+/* MOBILE MENU */
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", function(){
+  navLinks.classList.toggle("show");
+});
+
+document.querySelectorAll(".nav-links a").forEach(function(link){
+  link.addEventListener("click", function(){
+    navLinks.classList.remove("show");
+  });
+});
+
+
+/* PROFIT CALCULATOR */
+
+function formatINR(number){
+  return "₹" + Math.round(number).toLocaleString("en-IN");
+}
+
+function calculateProfit(){
+
+  const customers =
+    Number(document.getElementById("customers").value) || 0;
+
+  const sale =
+    Number(document.getElementById("sale").value) || 0;
+
+  const expenses =
+    Number(document.getElementById("expenses").value) || 0;
+
+  const revenue = customers * sale;
+
+  const profit = revenue - expenses;
+
+  const margin =
+    revenue > 0 ? (profit / revenue) * 100 : 0;
+
+  document.getElementById("revenue").textContent =
+    formatINR(revenue);
+
+  document.getElementById("expenseResult").textContent =
+    formatINR(expenses);
+
+  document.getElementById("profit").textContent =
+    formatINR(profit);
+
+  document.getElementById("margin").textContent =
+    margin.toFixed(2) + "%";
+}
+
+
+/* AUTO CALCULATE */
+
+document.querySelectorAll("#calculator input").forEach(function(input){
+  input.addEventListener("input", calculateProfit);
+});
+
+
+/* FAQ */
+
+document.querySelectorAll(".faq-question").forEach(function(button){
+
+  button.addEventListener("click", function(){
+
+    const item = button.parentElement;
+
+    document.querySelectorAll(".faq-item").forEach(function(other){
+      if(other !== item){
+        other.classList.remove("active");
+      }
+    });
+
+    item.classList.toggle("active");
+
+  });
+
+});
+
+
+/* CONTACT FORM */
+
+function submitForm(event){
+
+  event.preventDefault();
+
+  const name =
+    document.getElementById("name").value.trim();
+
+  const email =
+    document.getElementById("email").value.trim();
+
+  const message =
+    document.getElementById("message").value.trim();
+
+  if(!name || !email || !message){
+    showToast("Please fill all fields.");
+    return;
+  }
+
+  showToast("Thanks " + name + "! Your message is ready.");
+
+  document.querySelector(".contact-form").reset();
+}
+
+
+/* TOAST */
+
+function showToast(message){
+
+  const toast = document.getElementById("toast");
+
+  toast.textContent = message;
+
+  toast.classList.add("show");
+
+  setTimeout(function(){
+    toast.classList.remove("show");
+  },3000);
+
+}
+
+
+/* INITIAL CALCULATION */
+
+calculateProfit();
+
+</script>
 
 </body>
 </html>
